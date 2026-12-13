@@ -1,0 +1,32 @@
+{
+  "previous": "Previous month",
+  "next": "Next month",
+  "previousWeek": "Previous week",
+  "nextWeek": "Next week",
+  "monthView": "Month",
+  "weekView": "Week",
+  "today": "Today",
+  "search": "Search",
+  "city": "Enter a city",
+  "change": "Change city",
+  "cancel": "Cancel",
+  "loading": "Loading…",
+  "empty": "No matches. Try another city.",
+  "searchError": "City search failed. Please try again.",
+  "forecastError": "Could not load the forecast.",
+  "retry": "Retry",
+  "forecast": "10-day forecast",
+  "units": "Switch temperature units",
+  "source": "Weather by Open-Meteo",
+  "conditions": {
+    "clear": "Clear",
+    "cloud": "Partly cloudy",
+    "overcast": "Overcast",
+    "fog": "Fog",
+    "drizzle": "Drizzle",
+    "ice": "Freezing precipitation",
+    "rain": "Rain",
+    "snow": "Snow",
+    "storm": "Thunderstorms"
+  }
+}
