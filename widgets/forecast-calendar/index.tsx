@@ -118,7 +118,7 @@ function App() {
 
   return (
     <>
-      <Calendar today={today} forecast={days} fahrenheit={fahrenheit} compact={compact} setCompact={setCompact} />
+      <Calendar today={today} forecast={days} compact={compact} setCompact={setCompact} />
       {editing || !city
         ? (
           <CitySearch
@@ -134,45 +134,49 @@ function App() {
         : (
           <>
             <button data-skin="default" title={t.change} onClick={() => setEditing(true)}>{cityName(city)}</button>
-            <section>
-              <header>
-                <strong>{t.forecast}</strong>
-                <button
-                  data-skin="default"
-                  aria-label={t.units}
-                  onClick={() => {
-                    localStorage.setItem(`${storageKey}:unit`, fahrenheit ? "C" : "F");
-                    setFahrenheit(!fahrenheit);
-                  }}
-                >
-                  {fahrenheit ? "°F" : "°C"}
-                </button>
-              </header>
-              {failed && (
-                <div role="alert">
-                  {t.forecastError} <button data-skin="default" onClick={refresh}>{t.retry}</button>
-                </div>
-              )}
-              {days.length
-                ? !compact && (
-                  <div class="forecast">
-                    {days.map((day) => (
-                      <article key={day.date}>
-                        <time dateTime={day.date}>
-                          {weekday.format(new Date(day.date))} {Number(day.date.slice(-2))}
-                        </time>
-                        <span role="img" aria-label={t.conditions[day.key]} title={t.conditions[day.key]}>
-                          {day.icon}
-                        </span>
-                        <div>
-                          {temperature(day.high)} <small>{temperature(day.low)}</small>
-                        </div>
-                      </article>
-                    ))}
+            {(!compact || failed || !days.length) && (
+              <section>
+                {!compact && (
+                  <header>
+                    <strong>{t.forecast}</strong>
+                    <button
+                      data-skin="default"
+                      aria-label={t.units}
+                      onClick={() => {
+                        localStorage.setItem(`${storageKey}:unit`, fahrenheit ? "C" : "F");
+                        setFahrenheit(!fahrenheit);
+                      }}
+                    >
+                      {fahrenheit ? "°F" : "°C"}
+                    </button>
+                  </header>
+                )}
+                {failed && (
+                  <div role="alert">
+                    {t.forecastError} <button data-skin="default" onClick={refresh}>{t.retry}</button>
                   </div>
-                )
-                : !failed && <span role="status">{t.loading}</span>}
-            </section>
+                )}
+                {days.length
+                  ? !compact && (
+                    <div class="forecast">
+                      {days.map((day) => (
+                        <article key={day.date}>
+                          <time dateTime={day.date}>
+                            {weekday.format(new Date(day.date))} {Number(day.date.slice(-2))}
+                          </time>
+                          <span role="img" aria-label={t.conditions[day.key]} title={t.conditions[day.key]}>
+                            {day.icon}
+                          </span>
+                          <div>
+                            {temperature(day.high)} <small>{temperature(day.low)}</small>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  )
+                  : !failed && <span role="status">{t.loading}</span>}
+              </section>
+            )}
           </>
         )}
       <small>{t.source}</small>

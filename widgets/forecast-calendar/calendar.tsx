@@ -14,10 +14,9 @@ const week = locale as Intl.Locale & { getWeekInfo?(): { firstDay: number }; wee
 const firstDay = week.getWeekInfo?.().firstDay ?? week.weekInfo?.firstDay ?? 0;
 
 export function Calendar(
-  { today, forecast, fahrenheit, compact, setCompact }: {
+  { today, forecast, compact, setCompact }: {
     today: string;
     forecast: ForecastDays;
-    fahrenheit: boolean;
     compact: boolean;
     setCompact: (compact: boolean) => void;
   },
@@ -26,7 +25,6 @@ export function Calendar(
   const month = selected ?? new Date(today);
   const days = compact ? weekGrid(month, firstDay) : monthGrid(month, firstDay);
   const weatherByDate = new Map(forecast.map((day) => [day.date, day]));
-  const temperature = (c: number) => `${Math.round(fahrenheit ? c * 1.8 + 32 : c)}°`;
 
   function move(delta: number) {
     setSelected(
@@ -73,12 +71,9 @@ export function Calendar(
                 {day.getUTCDate()}
               </time>
               {weather && (
-                <>
-                  <span role="img" aria-label={t.conditions[weather.key]} title={t.conditions[weather.key]}>
-                    {weather.icon}
-                  </span>
-                  {compact && <span>{temperature(weather.high)} / {temperature(weather.low)}</span>}
-                </>
+                <span role="img" aria-label={t.conditions[weather.key]} title={t.conditions[weather.key]}>
+                  {weather.icon}
+                </span>
               )}
             </div>
           );

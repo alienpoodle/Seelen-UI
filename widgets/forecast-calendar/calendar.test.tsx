@@ -11,7 +11,7 @@ const forecast: Awaited<ReturnType<typeof getForecast>> = [
 
 test("month view places forecast icons on matching dates only", () => {
   const html = render(
-    <Calendar today="2026-12-13" forecast={forecast} fahrenheit={false} compact={false} setCompact={() => {}} />,
+    <Calendar today="2026-12-13" forecast={forecast} compact={false} setCompact={() => {}} />,
   );
   assert.match(html, /datetime="2026-12-13"[^>]*>13<\/time><span[^>]*aria-label="Clear"/);
   assert.match(html, /datetime="2026-12-14"[^>]*>14<\/time><span[^>]*aria-label="Rain"/);
@@ -19,15 +19,16 @@ test("month view places forecast icons on matching dates only", () => {
   assert.equal((html.match(/class="calendar-day/g) ?? []).length, 42);
 });
 
-test("week view renders seven dates with matching weather and converted temperatures", () => {
+test("week view renders seven dates with weather icons but no temperatures", () => {
   const html = render(
-    <Calendar today="2026-12-13" forecast={forecast} fahrenheit compact setCompact={() => {}} />,
+    <Calendar today="2026-12-13" forecast={forecast} compact setCompact={() => {}} />,
   );
   assert.equal((html.match(/class="calendar-day/g) ?? []).length, 7);
   assert.match(
     html,
-    /datetime="2026-12-13"[^>]*>13<\/time><span[^>]*aria-label="Clear"[^>]*>☀<\/span><span>50° \/ 32°/,
+    /datetime="2026-12-13"[^>]*>13<\/time><span[^>]*aria-label="Clear"[^>]*>☀<\/span><\/div>/,
   );
+  assert.doesNotMatch(html, /°/);
   assert.match(html, /aria-label="Previous week"/);
   assert.match(html, />Month<\/button>/);
 });

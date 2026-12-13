@@ -13,8 +13,8 @@ are stored locally. Today and the ten forecast dates follow the selected city's 
 browsing.
 
 The month calendar shows weather icons on dates covered by the forecast. Select **Week** for a compact seven-day view
-with forecast highs and lows; use the arrows to browse weeks and **Month** to return to the full calendar and 10-day
-forecast. Dates outside the 10-day forecast have no weather data.
+with weather icons; use the arrows to browse weeks and **Month** to return to the full calendar and 10-day forecast.
+Dates outside the 10-day forecast have no weather data.
 
 City searches and forecast coordinates are sent to [Open-Meteo](https://open-meteo.com/). Forecasts refresh hourly and
 at the start of a new day. No API key or device location permission is needed.
